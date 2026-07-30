@@ -118,6 +118,10 @@ make test PYTHON=.venv/bin/python
 make notebook PYTHON=.venv/bin/python
 ```
 
+La ejecución del notebook se guarda en
+`output/01_calidad_y_priorizacion.executed.ipynb`, un artefacto local
+regenerable que no se versiona.
+
 El pipeline descarga aproximadamente 43 MB desde la fuente oficial. El XLSX
 raw, el Parquet y el CSV detallado para Power BI son regenerables y se
 mantienen fuera de Git; los marts agregados pequeños sí se publican para

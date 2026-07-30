@@ -10,6 +10,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK_PATH = (
     PROJECT_ROOT / "notebooks" / "01_calidad_y_priorizacion.ipynb"
 )
+EXECUTED_NOTEBOOK_PATH = (
+    PROJECT_ROOT / "output" / "01_calidad_y_priorizacion.executed.ipynb"
+)
 
 
 def main() -> None:
@@ -21,8 +24,9 @@ def main() -> None:
         resources={"metadata": {"path": str(PROJECT_ROOT)}},
     )
     executed = client.execute()
-    nbformat.write(executed, NOTEBOOK_PATH)
-    print(NOTEBOOK_PATH)
+    EXECUTED_NOTEBOOK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    nbformat.write(executed, EXECUTED_NOTEBOOK_PATH)
+    print(EXECUTED_NOTEBOOK_PATH)
 
 
 if __name__ == "__main__":
