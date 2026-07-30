@@ -1,0 +1,84 @@
+{
+  "name": "RETC Residuos Industriales",
+  "dataColors": [
+    "#E84A0C",
+    "#00565A",
+    "#9CA3AF",
+    "#8A8616",
+    "#00363C",
+    "#477A7D",
+    "#B4B14F",
+    "#F28A5C"
+  ],
+  "good": "#8A8616",
+  "neutral": "#00565A",
+  "bad": "#E84A0C",
+  "maximum": "#00363C",
+  "center": "#FFFFFF",
+  "minimum": "#E8E2D8",
+  "background": "#FFFFFF",
+  "secondaryBackground": "#FFFFFF",
+  "foreground": "#00363C",
+  "tableAccent": "#E84A0C",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#00363C"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#00363C"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#00363C"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#667085"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E8E2D8" } },
+            "radius": 8
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 13,
+            "fontColor": { "solid": { "color": "#00363C" } },
+            "alignment": "left"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

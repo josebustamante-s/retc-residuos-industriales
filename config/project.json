@@ -1,0 +1,11 @@
+{
+  "project_name": "Residuos industriales en Chile 2024",
+  "source_dataset": "Generación industrial de residuos no peligrosos",
+  "source_organization": "Registro de Emisiones y Transferencias de Contaminantes, Ministerio del Medio Ambiente",
+  "source_year": 2024,
+  "source_url": "https://datosretc.mma.gob.cl/dataset/de6d490b-6543-4060-a2a8-04d92847e123/resource/e46088e6-eab2-4113-99a1-8c9895c15e56/download/gi-sinader-2024-ckan.xlsx",
+  "dataset_page": "https://datosretc.mma.gob.cl/dataset/residuos",
+  "license": "Open Data Commons Open Database License (ODbL)",
+  "business_question": "¿En qué rubros y regiones se concentran las mayores toneladas enviadas a eliminación, con baja valorización directa y mayor dependencia de gestores ubicados fuera de la región?",
+  "dashboard_scope": "Una página ejecutiva, Chile 2024"
+}

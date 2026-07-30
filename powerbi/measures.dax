@@ -1,0 +1,170 @@
+-- Tabla de hechos esperada: Transferencias.
+-- Formatos sugeridos:
+-- toneladas: #,##0; porcentajes: 0.0%; conteos: #,##0.
+
+Toneladas transferidas =
+SUM ( Transferencias[toneladas] )
+
+Toneladas contexto completo =
+CALCULATE (
+    [Toneladas transferidas],
+    REMOVEFILTERS ( Transferencias[tratamiento_n1] )
+)
+
+Toneladas a eliminación =
+CALCULATE (
+    [Toneladas transferidas],
+    REMOVEFILTERS ( Transferencias[tratamiento_n1] ),
+    Transferencias[tratamiento_n1] = "Eliminación"
+)
+
+Toneladas a valorización =
+CALCULATE (
+    [Toneladas transferidas],
+    REMOVEFILTERS ( Transferencias[tratamiento_n1] ),
+    Transferencias[tratamiento_n1] = "Valorización"
+)
+
+Toneladas a almacenamiento =
+CALCULATE (
+    [Toneladas transferidas],
+    REMOVEFILTERS ( Transferencias[tratamiento_n1] ),
+    Transferencias[tratamiento_n1] = "Recepción y Almacenamiento"
+)
+
+% valorización directa =
+DIVIDE ( [Toneladas a valorización], [Toneladas contexto completo] )
+
+% eliminación =
+DIVIDE ( [Toneladas a eliminación], [Toneladas contexto completo] )
+
+% almacenamiento =
+DIVIDE ( [Toneladas a almacenamiento], [Toneladas contexto completo] )
+
+Toneladas con destino regional conocido en Chile =
+VAR FilasContextoCompleto =
+    CALCULATETABLE (
+        Transferencias,
+        REMOVEFILTERS ( Transferencias[tratamiento_n1] )
+    )
+RETURN
+SUMX (
+    FILTER (
+        FilasContextoCompleto,
+        NOT ISBLANK ( Transferencias[region_destino] )
+            && LOWER ( TRIM ( Transferencias[pais_destino] ) ) = "chile"
+    ),
+    Transferencias[toneladas]
+)
+
+Toneladas interregionales Chile =
+VAR FilasContextoCompleto =
+    CALCULATETABLE (
+        Transferencias,
+        REMOVEFILTERS ( Transferencias[tratamiento_n1] )
+    )
+RETURN
+SUMX (
+    FILTER (
+        FilasContextoCompleto,
+        NOT ISBLANK ( Transferencias[region_destino] )
+            && LOWER ( TRIM ( Transferencias[pais_destino] ) ) = "chile"
+            && Transferencias[region_origen] <> Transferencias[region_destino]
+    ),
+    Transferencias[toneladas]
+)
+
+% interregional Chile =
+DIVIDE (
+    [Toneladas interregionales Chile],
+    [Toneladas con destino regional conocido en Chile]
+)
+
+Establecimientos =
+DISTINCTCOUNT ( Transferencias[id_establecimiento] )
+
+Líneas de transferencia =
+COUNTROWS ( Transferencias )
+
+Toneladas promedio por línea =
+DIVIDE ( [Toneladas transferidas], [Líneas de transferencia] )
+
+Máxima transferencia =
+MAX ( Transferencias[toneladas] )
+
+Participación eliminación top 10 establecimientos =
+VAR EstablecimientosConEliminacion =
+    ADDCOLUMNS (
+        ALLSELECTED ( Transferencias[id_establecimiento] ),
+        "@ToneladasEliminacion", [Toneladas a eliminación]
+    )
+VAR Top10 =
+    TOPN (
+        10,
+        EstablecimientosConEliminacion,
+        [@ToneladasEliminacion], DESC,
+        Transferencias[id_establecimiento], ASC
+    )
+RETURN
+    DIVIDE (
+        SUMX ( Top10, [@ToneladasEliminacion] ),
+        [Toneladas a eliminación]
+    )
+
+Título dashboard =
+"Transferencias de residuos industriales no peligrosos"
+
+Subtítulo dashboard =
+"Chile 2024 · Priorización exploratoria por rubro y territorio"
+
+Nota metodológica =
+"Toneladas declaradas o estimadas en transferencias. Valorización directa no equivale a circularidad final."
+
+-- Medidas utilizadas en la página `Resumen ejecutivo`.
+
+Toneladas reportadas =
+[Toneladas transferidas]
+
+Toneladas eliminación =
+[Toneladas a eliminación]
+
+PctElimV2 =
+DIVIDE (
+    [Toneladas eliminación],
+    CALCULATE (
+        [Toneladas reportadas],
+        REMOVEFILTERS ( Transferencias[tratamiento_n1] )
+    )
+)
+
+PctValV2 =
+DIVIDE (
+    [Toneladas a valorización],
+    CALCULATE (
+        [Toneladas reportadas],
+        REMOVEFILTERS ( Transferencias[tratamiento_n1] )
+    )
+)
+
+TotalTextoV2 =
+VAR TotalMillones =
+    DIVIDE ( [Toneladas reportadas], 1000000 )
+RETURN
+    SUBSTITUTE ( FORMAT ( TotalMillones, "0.00" ), ".", "," )
+        & " millones"
+
+VistaActualV2 =
+VAR Rubro =
+    SELECTEDVALUE ( Transferencias[rubro] )
+VAR Region =
+    SELECTEDVALUE ( Transferencias[region_origen] )
+RETURN
+    "Vista actual: "
+        & SWITCH (
+            TRUE (),
+            NOT ISBLANK ( Rubro ) && NOT ISBLANK ( Region ),
+                Rubro & " · " & Region,
+            NOT ISBLANK ( Rubro ), Rubro,
+            NOT ISBLANK ( Region ), Region,
+            "total nacional"
+        )

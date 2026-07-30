@@ -1,0 +1,26 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Snapshots oficiales y salidas pesadas regenerables.
+data/raw/*
+!data/raw/manifest.json
+data/processed/*
+!data/processed/quality_profile.json
+data/powerbi/*
+!data/powerbi/mart_*.csv
+output/*
+!output/dashboard-overview.png
+!output/dashboard-filtered-example.png
+
+# Archivos binarios de Power BI: se mantienen locales hasta poder auditarlos.
+*.pbix
+*.pbit
+
+# Secretos y configuración local.
+.env
+.env.*
+!.env.example
