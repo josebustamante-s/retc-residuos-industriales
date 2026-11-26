@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 780" width="1360" height="780" role="img" aria-labelledby="title description">
+<title id="title">Transferencias de residuos industriales. Chile 2024</title>
+<desc id="description">Vista nacional. Construcción y la Región Metropolitana lideran las toneladas transferidas a eliminación. El gráfico mensual muestra un aumento en noviembre y diciembre.</desc>
+<rect x="0" y="0" width="1360" height="780" fill="#FFFFFF"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="42" y="63" font-size="42" fill="#17231F" font-weight="650" text-anchor="start">Transferencias de residuos industriales</text>
+<text x="42" y="90" font-size="16" fill="#4C5B54" font-weight="400" text-anchor="start">Residuos no peligrosos · Chile, 2024</text>
+<path d="M42 108L1318 108" stroke="#DBE1DD"/>
+<text x="42" y="135" font-size="13" fill="#17231F" font-weight="650" text-anchor="start">Rubro</text>
+<rect x="42" y="145" width="250" height="30" fill="#FFFFFF" stroke="#B6C2BB"/>
+<text x="52" y="165" font-size="13" fill="#17231F" font-weight="400" text-anchor="start">Todos los rubros</text>
+<path d="M269 156l5 5l5-5" fill="none" stroke="#4C5B54" stroke-width="1.4"/>
+<text x="314" y="135" font-size="13" fill="#17231F" font-weight="650" text-anchor="start">Región de origen</text>
+<rect x="314" y="145" width="250" height="30" fill="#FFFFFF" stroke="#B6C2BB"/>
+<text x="324" y="165" font-size="13" fill="#17231F" font-weight="400" text-anchor="start">Todas las regiones</text>
+<path d="M541 156l5 5l5-5" fill="none" stroke="#4C5B54" stroke-width="1.4"/>
+<text x="42" y="216" font-size="14" fill="#4C5B54" font-weight="400" text-anchor="start">Toneladas reportadas</text>
+<text x="42" y="256" font-size="39" fill="#17231F" font-weight="650" text-anchor="start">11,54 M t</text>
+<path d="M340 198L340 264" stroke="#DBE1DD"/>
+<text x="361" y="216" font-size="14" fill="#4C5B54" font-weight="400" text-anchor="start">Toneladas a eliminación</text>
+<text x="361" y="256" font-size="39" fill="#985036" font-weight="650" text-anchor="start">6,96 M t</text>
+<path d="M659 198L659 264" stroke="#DBE1DD"/>
+<text x="680" y="216" font-size="14" fill="#4C5B54" font-weight="400" text-anchor="start">Proporción a eliminación</text>
+<text x="680" y="256" font-size="39" fill="#17231F" font-weight="650" text-anchor="start">60,3 %</text>
+<path d="M978 198L978 264" stroke="#DBE1DD"/>
+<text x="999" y="216" font-size="14" fill="#4C5B54" font-weight="400" text-anchor="start">Valorización directa</text>
+<text x="999" y="256" font-size="39" fill="#17231F" font-weight="650" text-anchor="start">35,7 %</text>
+<path d="M42 278L1318 278" stroke="#DBE1DD"/>
+<path d="M679 303L679 501" stroke="#DBE1DD"/>
+<text x="42" y="320" font-size="19" fill="#17231F" font-weight="650" text-anchor="start">Eliminación por rubro</text>
+<text x="42" y="351" font-size="14" fill="#17231F" font-weight="400" text-anchor="start">Construcción</text>
+<rect x="270" y="341" width="266.7" height="9" fill="#985036"/>
+<text x="636" y="351" font-size="14" fill="#17231F" font-weight="400" text-anchor="end">2,50 M t</text>
+<text x="42" y="378" font-size="14" fill="#17231F" font-weight="400" text-anchor="start">Otras actividades</text>
+<rect x="270" y="368" width="108.2" height="9" fill="#985036"/>
+<text x="636" y="378" font-size="14" fill="#17231F" font-weight="400" text-anchor="end">1,01 M t</text>
+<text x="42" y="405" font-size="14" fill="#17231F" font-weight="400" text-anchor="start">Minería</text>
+<rect x="270" y="395" width="92.5" height="9" fill="#985036"/>
+<text x="636" y="405" font-size="14" fill="#17231F" font-weight="400" text-anchor="end">867,1 mil t</text>
+<text x="42" y="432" font-size="14" fill="#17231F" font-weight="400" text-anchor="start">Otras industrias manufactureras</text>
+<rect x="270" y="422" width="81.1" height="9" fill="#985036"/>
+<text x="636" y="432" font-size="14" fill="#17231F" font-weight="400" text-anchor="end">759,9 mil t</text>
+<text x="42" y="459" font-size="14" fill="#17231F" font-weight="400" text-anchor="start">Termoeléctricas</text>
+<rect x="270" y="449" width="80.5" height="9" fill="#985036"/>
+<text x="636" y="459" font-size="14" fill="#17231F" font-weight="400" text-anchor="end">754,6 mil t</text>
+<text x="42" y="486" font-size="14" fill="#17231F" font-weight="400" text-anchor="start">Comercio minorista</text>
+<rect x="270" y="476" width="26.3" height="9" fill="#985036"/>
+<text x="636" y="486" font-size="14" fill="#17231F" font-weight="400" text-anchor="end">246,4 mil t</text>
+<text x="706" y="320" font-size="19" fill="#17231F" font-weight="650" text-anchor="start">Eliminación por región de origen</text>
+<text x="706" y="351" font-size="14" fill="#17231F" font-weight="400" text-anchor="start">Metropolitana</text>
+<rect x="934" y="341" width="270" height="9" fill="#985036"/>
+<text x="1300" y="351" font-size="14" fill="#17231F" font-weight="400" text-anchor="end">2,53 M t</text>
+<text x="706" y="378" font-size="14" fill="#17231F" font-weight="400" text-anchor="start">Biobío</text>
+<rect x="934" y="368" width="168.2" height="9" fill="#985036"/>
+<text x="1300" y="378" font-size="14" fill="#17231F" font-weight="400" text-anchor="end">1,58 M t</text>
+<text x="706" y="405" font-size="14" fill="#17231F" font-weight="400" text-anchor="start">Antofagasta</text>
+<rect x="934" y="395" width="139.8" height="9" fill="#985036"/>
+<text x="1300" y="405" font-size="14" fill="#17231F" font-weight="400" text-anchor="end">1,31 M t</text>
+<text x="706" y="432" font-size="14" fill="#17231F" font-weight="400" text-anchor="start">Atacama</text>
+<rect x="934" y="422" width="26.6" height="9" fill="#985036"/>
+<text x="1300" y="432" font-size="14" fill="#17231F" font-weight="400" text-anchor="end">249,6 mil t</text>
+<text x="706" y="459" font-size="14" fill="#17231F" font-weight="400" text-anchor="start">Los Ríos</text>
+<rect x="934" y="449" width="21.6" height="9" fill="#985036"/>
+<text x="1300" y="459" font-size="14" fill="#17231F" font-weight="400" text-anchor="end">202,4 mil t</text>
+<text x="706" y="486" font-size="14" fill="#17231F" font-weight="400" text-anchor="start">Valparaíso</text>
+<rect x="934" y="476" width="20.4" height="9" fill="#985036"/>
+<text x="1300" y="486" font-size="14" fill="#17231F" font-weight="400" text-anchor="end">191,1 mil t</text>
+<path d="M42 511L1318 511" stroke="#DBE1DD"/>
+<text x="42" y="543" font-size="19" fill="#17231F" font-weight="650" text-anchor="start">Toneladas por mes y tratamiento</text>
+<rect x="788" y="532" width="9" height="9" fill="#985036"/>
+<text x="802" y="541" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="start">Eliminación</text>
+<rect x="880" y="532" width="9" height="9" fill="#426C65"/>
+<text x="894" y="541" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="start">Valorización</text>
+<rect x="979" y="532" width="9" height="9" fill="#B1BAB5"/>
+<text x="993" y="541" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="start">Recepción y almacenamiento</text>
+<rect x="1178" y="532" width="9" height="9" fill="#6C7883"/>
+<text x="1192" y="541" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="start">Sin clasificación</text>
+<path d="M110 706L1318 706" stroke="#A8B5AE"/>
+<text x="100" y="710" font-size="11" fill="#4C5B54" font-weight="400" text-anchor="end">0</text>
+<path d="M110 659.6666666666666L1318 659.6666666666666" stroke="#DBE1DD"/>
+<text x="100" y="663.6666666666666" font-size="11" fill="#4C5B54" font-weight="400" text-anchor="end">0,5 M t</text>
+<path d="M110 613.3333333333334L1318 613.3333333333334" stroke="#DBE1DD"/>
+<text x="100" y="617.3333333333334" font-size="11" fill="#4C5B54" font-weight="400" text-anchor="end">1,0 M t</text>
+<path d="M110 567L1318 567" stroke="#DBE1DD"/>
+<text x="100" y="571" font-size="11" fill="#4C5B54" font-weight="400" text-anchor="end">1,5 M t</text>
+<rect x="138.33333333333334" y="635.3788554678194" width="44" height="70.62114453218055" fill="#985036"/>
+<rect x="138.33333333333334" y="603.8718810031162" width="44" height="31.506974464703205" fill="#426C65"/>
+<rect x="138.33333333333334" y="600.4504372886302" width="44" height="3.4214437144860343" fill="#B1BAB5"/>
+<text x="160.33333333333334" y="724" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="middle">ene</text>
+<rect x="239" y="654.9812960242294" width="44" height="51.01870397577054" fill="#985036"/>
+<rect x="239" y="620.6658899021826" width="44" height="34.31540612204684" fill="#426C65"/>
+<rect x="239" y="617.4474612657683" width="44" height="3.2184286364142776" fill="#B1BAB5"/>
+<text x="261" y="724" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="middle">feb</text>
+<rect x="339.66666666666663" y="669.1780760436747" width="44" height="36.82192395632535" fill="#985036"/>
+<rect x="339.66666666666663" y="625.7382356585063" width="44" height="43.43984038516841" fill="#426C65"/>
+<rect x="339.66666666666663" y="622.1802673387128" width="44" height="3.5579683197934187" fill="#B1BAB5"/>
+<text x="361.66666666666663" y="724" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="middle">mar</text>
+<rect x="440.3333333333333" y="662.5307058824927" width="44" height="43.469294117507246" fill="#985036"/>
+<rect x="440.3333333333333" y="622.952858820056" width="44" height="39.57784706243676" fill="#426C65"/>
+<rect x="440.3333333333333" y="618.9061532927942" width="44" height="4.0467055272618335" fill="#B1BAB5"/>
+<text x="462.3333333333333" y="724" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="middle">abr</text>
+<rect x="541" y="664.8876613668006" width="44" height="41.112338633199435" fill="#985036"/>
+<rect x="541" y="632.3267371697962" width="44" height="32.560924197004375" fill="#426C65"/>
+<rect x="541" y="629.1777099228101" width="44" height="3.149027246986092" fill="#B1BAB5"/>
+<rect x="541" y="629.1756235884101" width="44" height="0.0020863343999999997" fill="#6C7883"/>
+<text x="563" y="724" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="middle">may</text>
+<rect x="641.6666666666666" y="668.0051154169441" width="44" height="37.994884583055864" fill="#985036"/>
+<rect x="641.6666666666666" y="640.6082535115514" width="44" height="27.396861905392726" fill="#426C65"/>
+<rect x="641.6666666666666" y="637.3607686665952" width="44" height="3.247484844956222" fill="#B1BAB5"/>
+<text x="663.6666666666666" y="724" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="middle">jun</text>
+<rect x="742.3333333333334" y="661.5076294808013" width="44" height="44.4923705191987" fill="#985036"/>
+<rect x="742.3333333333334" y="631.1370870412061" width="44" height="30.37054243959525" fill="#426C65"/>
+<rect x="742.3333333333334" y="627.4786826836767" width="44" height="3.658404357529364" fill="#B1BAB5"/>
+<text x="764.3333333333334" y="724" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="middle">jul</text>
+<rect x="843" y="665.9305149663713" width="44" height="40.069485033628645" fill="#985036"/>
+<rect x="843" y="635.372449251366" width="44" height="30.55806571500541" fill="#426C65"/>
+<rect x="843" y="632.0067083581371" width="44" height="3.3657408932288706" fill="#B1BAB5"/>
+<text x="865" y="724" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="middle">ago</text>
+<rect x="943.6666666666666" y="666.2501223555879" width="44" height="39.74987764441209" fill="#985036"/>
+<rect x="943.6666666666666" y="640.3518814903822" width="44" height="25.898240865205707" fill="#426C65"/>
+<rect x="943.6666666666666" y="637.1904202363143" width="44" height="3.1614612540679765" fill="#B1BAB5"/>
+<text x="965.6666666666666" y="724" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="middle">sep</text>
+<rect x="1044.3333333333335" y="659.8932483721157" width="44" height="46.10675162788425" fill="#985036"/>
+<rect x="1044.3333333333335" y="629.2484321656862" width="44" height="30.644816206429535" fill="#426C65"/>
+<rect x="1044.3333333333335" y="625.3549943681817" width="44" height="3.8934377975045473" fill="#B1BAB5"/>
+<text x="1066.3333333333335" y="724" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="middle">oct</text>
+<rect x="1145" y="612.6043110918448" width="44" height="93.39568890815517" fill="#985036"/>
+<rect x="1145" y="585.535162976406" width="44" height="27.069148115438807" fill="#426C65"/>
+<rect x="1145" y="581.9785064751755" width="44" height="3.556656501230454" fill="#B1BAB5"/>
+<text x="1167" y="724" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="middle">nov</text>
+<rect x="1245.6666666666667" y="605.6468910132884" width="44" height="100.35310898671159" fill="#985036"/>
+<rect x="1245.6666666666667" y="576.8217541880397" width="44" height="28.825136825248666" fill="#426C65"/>
+<rect x="1245.6666666666667" y="573.2333501452142" width="44" height="3.588404042825547" fill="#B1BAB5"/>
+<text x="1267.6666666666667" y="724" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="middle">dic</text>
+<path d="M42 738L1318 738" stroke="#DBE1DD"/>
+<text x="42" y="759" font-size="12" fill="#4C5B54" font-weight="400" text-anchor="start">Fuente RETC / SINADER, Ministerio del Medio Ambiente. Toneladas reportadas según tratamiento primario informado.</text>
+</g>
+</svg>

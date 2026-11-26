@@ -1,0 +1,477 @@
+{
+  "name": "RETC",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "es-CL",
+    "sourceQueryCulture": "es-CL",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Transferencias",
+        "columns": [
+          {
+            "name": "anio",
+            "dataType": "int64",
+            "sourceColumn": "anio",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mes",
+            "dataType": "int64",
+            "sourceColumn": "mes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "id_establecimiento",
+            "dataType": "int64",
+            "sourceColumn": "id_establecimiento",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rubro",
+            "dataType": "string",
+            "sourceColumn": "rubro",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_origen",
+            "dataType": "string",
+            "sourceColumn": "region_origen",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "toneladas",
+            "dataType": "double",
+            "sourceColumn": "toneladas",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "tratamiento_n1",
+            "dataType": "string",
+            "sourceColumn": "tratamiento_n1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_destino",
+            "dataType": "string",
+            "sourceColumn": "region_destino",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pais_destino",
+            "dataType": "string",
+            "sourceColumn": "pais_destino",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fecha_mes",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_mes",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "mes_abrev",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "sortByColumn": "mes",
+            "expression": "SWITCH ( Transferencias[mes], 1, \"ene\", 2, \"feb\", 3, \"mar\", 4, \"abr\", 5, \"may\", 6, \"jun\", 7, \"jul\", 8, \"ago\", 9, \"sep\", 10, \"oct\", 11, \"nov\", 12, \"dic\" )"
+          },
+          {
+            "type": "calculated",
+            "name": "region_origen_corta",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "expression": "SWITCH ( Transferencias[region_origen], \"Aysén del Gral. Carlos Ibañez del Campo\", \"Aysén\", \"Libertador Gral. Bernardo O'Higgins\", \"O’Higgins\", \"Magallanes y de la Antártica Chilena\", \"Magallanes\", \"Metropolitana de Santiago\", \"Metropolitana\", Transferencias[region_origen] )"
+          },
+          {
+            "type": "calculated",
+            "name": "toneladas_eliminacion",
+            "dataType": "double",
+            "summarizeBy": "sum",
+            "isHidden": true,
+            "expression": "IF ( Transferencias[tratamiento_n1] = \"Eliminación\", Transferencias[toneladas] )"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Toneladas transferidas",
+            "expression": [
+              "SUM ( Transferencias[toneladas] )"
+            ],
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Toneladas contexto completo",
+            "expression": [
+              "CALCULATE (",
+              "    [Toneladas transferidas],",
+              "    REMOVEFILTERS ( Transferencias[tratamiento_n1] )",
+              ")"
+            ],
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Toneladas a eliminación",
+            "expression": [
+              "CALCULATE (",
+              "    [Toneladas transferidas],",
+              "    REMOVEFILTERS ( Transferencias[tratamiento_n1] ),",
+              "    Transferencias[tratamiento_n1] = \"Eliminación\"",
+              ")"
+            ],
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Toneladas a valorización",
+            "expression": [
+              "CALCULATE (",
+              "    [Toneladas transferidas],",
+              "    REMOVEFILTERS ( Transferencias[tratamiento_n1] ),",
+              "    Transferencias[tratamiento_n1] = \"Valorización\"",
+              ")"
+            ],
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Toneladas a almacenamiento",
+            "expression": [
+              "CALCULATE (",
+              "    [Toneladas transferidas],",
+              "    REMOVEFILTERS ( Transferencias[tratamiento_n1] ),",
+              "    Transferencias[tratamiento_n1] = \"Recepción y Almacenamiento\"",
+              ")"
+            ],
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "% valorización directa",
+            "expression": [
+              "DIVIDE ( [Toneladas a valorización], [Toneladas contexto completo] )"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "% eliminación",
+            "expression": [
+              "DIVIDE ( [Toneladas a eliminación], [Toneladas contexto completo] )"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "% almacenamiento",
+            "expression": [
+              "DIVIDE ( [Toneladas a almacenamiento], [Toneladas contexto completo] )"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Toneladas con destino regional conocido en Chile",
+            "expression": [
+              "VAR FilasContextoCompleto =",
+              "    CALCULATETABLE (",
+              "        Transferencias,",
+              "        REMOVEFILTERS ( Transferencias[tratamiento_n1] )",
+              "    )",
+              "RETURN",
+              "SUMX (",
+              "    FILTER (",
+              "        FilasContextoCompleto,",
+              "        NOT ISBLANK ( Transferencias[region_destino] )",
+              "            && LOWER ( TRIM ( Transferencias[pais_destino] ) ) = \"chile\"",
+              "    ),",
+              "    Transferencias[toneladas]",
+              ")"
+            ],
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Toneladas interregionales Chile",
+            "expression": [
+              "VAR FilasContextoCompleto =",
+              "    CALCULATETABLE (",
+              "        Transferencias,",
+              "        REMOVEFILTERS ( Transferencias[tratamiento_n1] )",
+              "    )",
+              "RETURN",
+              "SUMX (",
+              "    FILTER (",
+              "        FilasContextoCompleto,",
+              "        NOT ISBLANK ( Transferencias[region_destino] )",
+              "            && LOWER ( TRIM ( Transferencias[pais_destino] ) ) = \"chile\"",
+              "            && Transferencias[region_origen] <> Transferencias[region_destino]",
+              "    ),",
+              "    Transferencias[toneladas]",
+              ")"
+            ],
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "% interregional Chile",
+            "expression": [
+              "DIVIDE (",
+              "    [Toneladas interregionales Chile],",
+              "    [Toneladas con destino regional conocido en Chile]",
+              ")"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Establecimientos",
+            "expression": [
+              "DISTINCTCOUNT ( Transferencias[id_establecimiento] )"
+            ]
+          },
+          {
+            "name": "Líneas de transferencia",
+            "expression": [
+              "COUNTROWS ( Transferencias )"
+            ]
+          },
+          {
+            "name": "Toneladas promedio por línea",
+            "expression": [
+              "DIVIDE ( [Toneladas transferidas], [Líneas de transferencia] )"
+            ],
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Máxima transferencia",
+            "expression": [
+              "MAX ( Transferencias[toneladas] )"
+            ]
+          },
+          {
+            "name": "Participación eliminación top 10 establecimientos",
+            "expression": [
+              "VAR EstablecimientosConEliminacion =",
+              "    ADDCOLUMNS (",
+              "        ALLSELECTED ( Transferencias[id_establecimiento] ),",
+              "        \"@ToneladasEliminacion\", [Toneladas a eliminación]",
+              "    )",
+              "VAR Top10 =",
+              "    TOPN (",
+              "        10,",
+              "        EstablecimientosConEliminacion,",
+              "        [@ToneladasEliminacion], DESC,",
+              "        Transferencias[id_establecimiento], ASC",
+              "    )",
+              "RETURN",
+              "    DIVIDE (",
+              "        SUMX ( Top10, [@ToneladasEliminacion] ),",
+              "        [Toneladas a eliminación]",
+              "    )"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Título dashboard",
+            "expression": [
+              "\"Transferencias de residuos industriales no peligrosos\""
+            ]
+          },
+          {
+            "name": "Subtítulo dashboard",
+            "expression": [
+              "\"Chile 2024 · Priorización exploratoria por rubro y territorio\""
+            ]
+          },
+          {
+            "name": "Nota metodológica",
+            "expression": [
+              "\"Toneladas declaradas o estimadas en transferencias. Valorización directa no equivale a circularidad final.\""
+            ]
+          },
+          {
+            "name": "Toneladas reportadas",
+            "expression": [
+              "[Toneladas transferidas]"
+            ],
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Toneladas eliminación",
+            "expression": [
+              "[Toneladas a eliminación]"
+            ],
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "PctElimV2",
+            "expression": [
+              "DIVIDE (",
+              "    [Toneladas eliminación],",
+              "    CALCULATE (",
+              "        [Toneladas reportadas],",
+              "        REMOVEFILTERS ( Transferencias[tratamiento_n1] )",
+              "    )",
+              ")"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "PctValV2",
+            "expression": [
+              "DIVIDE (",
+              "    [Toneladas a valorización],",
+              "    CALCULATE (",
+              "        [Toneladas reportadas],",
+              "        REMOVEFILTERS ( Transferencias[tratamiento_n1] )",
+              "    )",
+              ")"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "TotalTextoV2",
+            "expression": [
+              "VAR TotalMillones =",
+              "    DIVIDE ( [Toneladas reportadas], 1000000 )",
+              "RETURN",
+              "    SUBSTITUTE ( FORMAT ( TotalMillones, \"0.00\" ), \".\", \",\" )",
+              "        & \" millones\""
+            ]
+          },
+          {
+            "name": "VistaActualV2",
+            "expression": [
+              "VAR Rubro =",
+              "    SELECTEDVALUE ( Transferencias[rubro] )",
+              "VAR Region =",
+              "    SELECTEDVALUE ( Transferencias[region_origen] )",
+              "RETURN",
+              "    \"Vista actual: \"",
+              "        & SWITCH (",
+              "            TRUE (),",
+              "            NOT ISBLANK ( Rubro ) && NOT ISBLANK ( Region ),",
+              "                Rubro & \" · \" & Region,",
+              "            NOT ISBLANK ( Rubro ), Rubro,",
+              "            NOT ISBLANK ( Region ), Region,",
+              "            \"total nacional\"",
+              "        )"
+            ]
+          },
+          {
+            "name": "Toneladas reportadas · cifra",
+            "expression": [
+              "VAR Peso = [Toneladas reportadas]",
+              "RETURN",
+              "    SWITCH ( TRUE (), ISBLANK ( Peso ), \"—\",",
+              "        Peso >= 1000000, FORMAT ( Peso / 1000000, \"0.00\", \"es-CL\" ) & \" M t\",",
+              "        Peso >= 1000, FORMAT ( Peso / 1000, \"0.#\", \"es-CL\" ) & \" mil t\",",
+              "        FORMAT ( Peso, \"0.##\", \"es-CL\" ) & \" t\" )"
+            ]
+          },
+          {
+            "name": "Toneladas a eliminación · cifra",
+            "expression": [
+              "VAR Peso = [Toneladas a eliminación]",
+              "RETURN",
+              "    SWITCH ( TRUE (), ISBLANK ( Peso ), \"—\",",
+              "        Peso >= 1000000, FORMAT ( Peso / 1000000, \"0.00\", \"es-CL\" ) & \" M t\",",
+              "        Peso >= 1000, FORMAT ( Peso / 1000, \"0.#\", \"es-CL\" ) & \" mil t\",",
+              "        FORMAT ( Peso, \"0.##\", \"es-CL\" ) & \" t\" )"
+            ]
+          },
+          {
+            "name": "Eliminación",
+            "expression": "[Toneladas a eliminación]",
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Valorización",
+            "expression": "[Toneladas a valorización]",
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Recepción y almacenamiento",
+            "expression": "[Toneladas a almacenamiento]",
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Sin clasificación",
+            "expression": "CALCULATE ( [Toneladas reportadas], Transferencias[tratamiento_n1] = \"Sin clasificación\" )",
+            "formatString": "#,##0.##"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Transferencias",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// Consulta principal. En Power BI, nombrar la consulta `Transferencias`.",
+                "// Descarga el XLSX oficial, preserva el raw y replica las reglas del pipeline Python.",
+                "let",
+                "    SourceUrl =",
+                "        \"https://datosretc.mma.gob.cl/dataset/de6d490b-6543-4060-a2a8-04d92847e123/resource/e46088e6-eab2-4113-99a1-8c9895c15e56/download/gi-sinader-2024-ckan.xlsx\",",
+                "    Workbook = Excel.Workbook(Web.Contents(SourceUrl), null, true),",
+                "    Datos = Workbook{[Item = \"Datos\", Kind = \"Sheet\"]}[Data],",
+                "    Headers = Table.PromoteHeaders(Datos, [PromoteAllScalars = true]),",
+                "",
+                "    // Las 31 copias exactas adicionales se excluyen antes de seleccionar columnas.",
+                "    ExactDistinct = Table.Distinct(Headers),",
+                "    Selected = Table.SelectColumns(",
+                "        ExactDistinct,",
+                "        {",
+                "            \"año\",",
+                "            \"mes\",",
+                "            \"id_vu\",",
+                "            \"rubro\",",
+                "            \"region\",",
+                "            \"cantidad_toneladas\",",
+                "            \"tratamiento_n1_name\",",
+                "            \"trazabilidad__region\",",
+                "            \"trazabilidad__pais\"",
+                "        }",
+                "    ),",
+                "    Types = Table.TransformColumnTypes(",
+                "        Selected,",
+                "        {",
+                "            {\"año\", Int64.Type},",
+                "            {\"mes\", Int64.Type},",
+                "            {\"id_vu\", Int64.Type},",
+                "            {\"rubro\", type text},",
+                "            {\"region\", type text},",
+                "            {\"cantidad_toneladas\", type number},",
+                "            {\"tratamiento_n1_name\", type text},",
+                "            {\"trazabilidad__region\", type text},",
+                "            {\"trazabilidad__pais\", type text}",
+                "        }",
+                "    ),",
+                "    Renamed = Table.RenameColumns(",
+                "        Types,",
+                "        {",
+                "            {\"año\", \"anio\"},",
+                "            {\"id_vu\", \"id_establecimiento\"},",
+                "            {\"region\", \"region_origen\"},",
+                "            {\"cantidad_toneladas\", \"toneladas\"},",
+                "            {\"tratamiento_n1_name\", \"tratamiento_n1\"},",
+                "            {\"trazabilidad__region\", \"region_destino\"},",
+                "            {\"trazabilidad__pais\", \"pais_destino\"}",
+                "        }",
+                "    ),",
+                "    AddedDate = Table.AddColumn(",
+                "        Renamed,",
+                "        \"fecha_mes\",",
+                "        each #date([anio], [mes], 1),",
+                "        type date",
+                "    ),",
+                "    Final = Table.ReplaceValue(",
+                "        AddedDate,",
+                "        null,",
+                "        \"Sin clasificación\",",
+                "        Replacer.ReplaceValue,",
+                "        {\"tratamiento_n1\"}",
+                "    )",
+                "in",
+                "    Final"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

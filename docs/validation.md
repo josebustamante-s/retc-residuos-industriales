@@ -45,9 +45,18 @@ Dos líneas del mismo establecimiento en noviembre y diciembre suman
 eliminan: la fuente no aporta evidencia suficiente para calificarlas como
 error.
 
-Como prueba de sensibilidad, al excluir solo la línea máxima construcción
-mantiene el mayor volumen sectorial de eliminación, con 1.823.992,7 t. El
-orden principal no depende exclusivamente de ese registro.
+Se recalculó el ranking en una simulación que excluye solo la línea de
+676.329,2 t. El archivo y las cifras del informe conservan ese registro.
+
+| Categoría | Toneladas a eliminación en el informe | Toneladas en la simulación | Posición en su ranking |
+| --- | ---: | ---: | --- |
+| Construcción | 2.500.321,9 | 1.823.992,7 | 1.º en ambos |
+| Biobío | 1.576.396,1 | 900.066,9 | 2.º → 3.º |
+| Antofagasta | 1.310.317,7 | 1.310.317,7 | 3.º → 2.º |
+
+Construcción sigue primera por volumen sectorial. La prioridad regional entre
+Biobío y Antofagasta depende de la mayor línea y se puede contrastar con el
+respaldo del establecimiento que reportó la transferencia.
 
 ### Tratamiento
 

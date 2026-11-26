@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection1c0973cf68d52b08fb4ad58a",
+  "displayName": "Transferencias 2024",
+  "displayOption": "FitToPage",
+  "width": 1360,
+  "height": 780,
+  "visualInteractions": [
+    {
+      "source": "7ec071d47f9d471d0003",
+      "target": "7ec071d47f9d471d0004",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0003",
+      "target": "7ec071d47f9d471d0005",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0003",
+      "target": "7ec071d47f9d471d0006",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0003",
+      "target": "7ec071d47f9d471d0007",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0003",
+      "target": "7ec071d47f9d471d0008",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0003",
+      "target": "7ec071d47f9d471d0009",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0003",
+      "target": "7ec071d47f9d471d000a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0003",
+      "target": "7ec071d47f9d471d000b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0004",
+      "target": "7ec071d47f9d471d0003",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0004",
+      "target": "7ec071d47f9d471d0005",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0004",
+      "target": "7ec071d47f9d471d0006",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0004",
+      "target": "7ec071d47f9d471d0007",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0004",
+      "target": "7ec071d47f9d471d0008",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0004",
+      "target": "7ec071d47f9d471d0009",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0004",
+      "target": "7ec071d47f9d471d000a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "7ec071d47f9d471d0004",
+      "target": "7ec071d47f9d471d000b",
+      "type": "DataFilter"
+    }
+  ]
+}

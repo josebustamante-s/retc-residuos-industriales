@@ -1,45 +1,38 @@
 {
-  "name": "RETC Residuos Industriales",
+  "name": "RETC · Transferencias 2024",
   "dataColors": [
-    "#E84A0C",
-    "#00565A",
-    "#9CA3AF",
-    "#8A8616",
-    "#00363C",
-    "#477A7D",
-    "#B4B14F",
-    "#F28A5C"
+    "#985036",
+    "#426C65",
+    "#B1BAB5",
+    "#6C7883",
+    "#48514B"
   ],
-  "good": "#8A8616",
-  "neutral": "#00565A",
-  "bad": "#E84A0C",
-  "maximum": "#00363C",
-  "center": "#FFFFFF",
-  "minimum": "#E8E2D8",
+  "good": "#426C65",
+  "neutral": "#6C7883",
+  "bad": "#985036",
   "background": "#FFFFFF",
-  "secondaryBackground": "#FFFFFF",
-  "foreground": "#00363C",
-  "tableAccent": "#E84A0C",
+  "foreground": "#17231F",
+  "tableAccent": "#985036",
   "textClasses": {
     "callout": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 24,
-      "color": "#00363C"
+      "fontSize": 30,
+      "color": "#17231F"
     },
     "title": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 14,
-      "color": "#00363C"
+      "color": "#17231F"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 12,
-      "color": "#00363C"
+      "fontSize": 11,
+      "color": "#17231F"
     },
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 10,
-      "color": "#667085"
+      "color": "#4C5B54"
     }
   },
   "visualStyles": {
@@ -47,24 +40,29 @@
       "*": {
         "background": [
           {
-            "show": true,
-            "color": { "solid": { "color": "#FFFFFF" } },
-            "transparency": 0
+            "show": false
           }
         ],
         "border": [
           {
-            "show": true,
-            "color": { "solid": { "color": "#E8E2D8" } },
-            "radius": 8
+            "show": false,
+            "radius": 0
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
           }
         ],
         "title": [
           {
-            "show": true,
             "fontFamily": "Segoe UI Semibold",
-            "fontSize": 13,
-            "fontColor": { "solid": { "color": "#00363C" } },
+            "fontSize": 14,
+            "fontColor": {
+              "solid": {
+                "color": "#17231F"
+              }
+            },
             "alignment": "left"
           }
         ]
@@ -74,7 +72,11 @@
       "*": {
         "background": [
           {
-            "color": { "solid": { "color": "#FFFFFF" } },
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
             "transparency": 0
           }
         ]

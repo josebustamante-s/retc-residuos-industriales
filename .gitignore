@@ -15,10 +15,15 @@ data/powerbi/*
 output/*
 !output/dashboard-overview.png
 !output/dashboard-filtered-example.png
+!output/diseno-retc.svg
 
 # Archivos binarios de Power BI: se mantienen locales hasta poder auditarlos.
 *.pbix
 *.pbit
+
+# Caché y preferencias locales de Power BI Desktop.
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
 
 # Secretos y configuración local.
 .env
